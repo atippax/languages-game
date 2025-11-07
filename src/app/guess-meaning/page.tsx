@@ -42,7 +42,7 @@ export default function GuessWithMeaning() {
   const [word, setWord] = useState(
     listWord.filter((x) => x.describe != null)[
       randomIndex(listWord.filter((x) => x.describe != null))
-    ],
+    ]
   );
   const [currentWord, setCurrentWord] = useState(() => new Word(word));
   function resetGame() {
@@ -50,22 +50,30 @@ export default function GuessWithMeaning() {
     setWord(
       listWord.filter((x) => x.describe != null)[
         randomIndex(listWord.filter((x) => x.describe != null))
-      ],
+      ]
     );
     setCurrentWord(new Word(word));
   }
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-      <input
-        type="checkbox"
-        checked={showHint}
-        onChange={() => setShowHint(!showHint)}
-        aria-label="show hinting"
-      ></input>
-      {currentWord.getWord().describe}
+      <div>
+        show hinting
+        <input
+          type="checkbox"
+          checked={showHint}
+          onChange={() => setShowHint(!showHint)}
+        ></input>
+      </div>
+      <div style={{ fontSize: 25, fontWeight: "bold" }}>
+        {currentWord.getWord().describe}
+        <br />
+        มี {currentWord.getWord().word.length} ตัวอักษร
+      </div>
       {showHint && (
-        <div style={{ backgroundColor: "red" }}>
+        <div
+          style={{ backgroundColor: "red", fontSize: 40, fontWeight: "bold" }}
+        >
           {currentWord.remainWord(typing)}
         </div>
       )}

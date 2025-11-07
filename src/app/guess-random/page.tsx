@@ -46,8 +46,7 @@ export default function OOPApp() {
   }
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-      <div>oop</div>
-      <div style={{ backgroundColor: "red" }}>
+      <div style={{ backgroundColor: "red", fontSize: 40, fontWeight: "bold" }}>
         {currentWord.remainWord(typing)}
       </div>
       <input
