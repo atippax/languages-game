@@ -44,11 +44,11 @@ export class Word {
     return this.randomWord;
   }
   isCorrect(answer: string) {
-    return this.word.word == answer;
+    return this.word.word.toLocaleLowerCase() == answer.toLocaleLowerCase();
   }
 
   remainWord(answer: string) {
-    return this.removeHasTyping(answer, this.randomWord);
+    return this.removeHasTyping(answer.toLocaleLowerCase(), this.randomWord.toLocaleLowerCase());
   }
   canBeCheck(answer: string) {
     return this.word.word.length == answer.length;
